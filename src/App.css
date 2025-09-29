@@ -1,0 +1,332 @@
+/* Main container */
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0e9d3 0%, #e6d5a8 25%, #f5cd4c 50%, #e6d5a8 75%, #f0e9d3 100%);
+  padding: 20px;
+  margin: 0;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* Flipbook wrapper with enhanced styling */
+.flipbook-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Enhanced flipbook styling */
+.flipbook {
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 10px 20px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.flipbook:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 15px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Enhanced page styling */
+.page {
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 50%, #f9f9f9 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  padding: 0;
+  margin: 0;
+}
+
+/* Cover page styling */
+.cover-page {
+  background: linear-gradient(135deg, #f5cd4c 0%, #e6c547 25%, #d4b941 50%, #f5cd4c 75%, #f8d76a 100%);
+  border: 2px solid #000000;
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+.book-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.cover-content {
+  text-align: center;
+  color: #000000;
+}
+
+.book-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: 'Georgia', serif;
+  letter-spacing: 1px;
+}
+
+.cover-decoration {
+  font-size: 3rem;
+  margin: 20px 0;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+.book-subtitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  opacity: 0.9;
+  font-family: 'Georgia', serif;
+}
+
+.cover-pages {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-top: 20px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* Back cover styling */
+.back-cover {
+  background: linear-gradient(135deg, #000000 0%, #2c2c2c 25%, #1a1a1a 50%, #000000 75%, #333333 100%);
+  color: #f5cd4c;
+}
+
+.back-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(245, 205, 76, 0.3);
+}
+
+.back-decoration {
+  font-size: 2.5rem;
+  margin: 20px 0;
+}
+
+.back-text {
+  font-size: 1.2rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Content page styling */
+.content-page {
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 50%, #f9f9f9 100%);
+  border: 1px solid #ddd;
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.page-number {
+  font-size: 12px;
+  color: #666;
+  font-weight: 600;
+}
+
+.pdf-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+/* Add paper texture effect - simplified to not interfere with PDF */
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.01);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* PDF page container - ensure PDF renders properly */
+.page .react-pdf__Page {
+  position: relative;
+  z-index: 10;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.page .react-pdf__Page__canvas {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+}
+
+/* Enhanced loading state */
+.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  color: #000000;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 15px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.loading::after {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f5cd4c;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-top: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Add page numbers indicator */
+.flipbook-wrapper::after {
+  content: 'Click to open book • Drag pages to flip • 50 PDF pages + covers';
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  font-style: italic;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+    background: linear-gradient(135deg, #f0e9d3 0%, #e6d5a8 50%, #f0e9d3 100%);
+  }
+  
+  .flipbook-wrapper {
+    padding: 15px;
+    border-radius: 15px;
+  }
+  
+  .flipbook-wrapper::after {
+    font-size: 12px;
+    bottom: -35px;
+    padding: 6px 12px;
+  }
+  
+  .loading {
+    padding: 30px;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 5px;
+  }
+  
+  .flipbook-wrapper {
+    padding: 10px;
+    border-radius: 10px;
+  }
+  
+  .flipbook-wrapper::after {
+    font-size: 11px;
+    bottom: -30px;
+    padding: 5px 10px;
+  }
+}
+
+/* Add subtle animations */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+.flipbook-wrapper {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Enhanced hover effects for pages - simplified */
+.page:hover {
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
